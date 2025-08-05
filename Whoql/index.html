@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHOQoL-BREF Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900 font-sans p-4">
+  <div class="max-w-4xl mx-auto bg-white rounded shadow print-container p-6">
+    <header class="mb-6 border-b pb-4">
+      <h1 class="text-2xl font-bold mb-2">Formulir WHOQoL-BREF</h1>
+      <div class="grid grid-cols-3 gap-4 text-sm">
+        <div>
+          <label for="patientName" class="block font-semibold">Nama Pasien</label>
+          <input type="text" id="patientName" placeholder="Masukkan nama pasien"
+            class="w-full border rounded px-2 py-1" />
+        </div>
+        <div>
+          <label for="assessorName" class="block font-semibold">Assesor</label>
+          <input type="text" id="assessorName" placeholder="Masukkan nama assesor"
+            class="w-full border rounded px-2 py-1" />
+        </div>
+        <div>
+          <label for="examDate" class="block font-semibold">Tanggal Pemeriksaan</label>
+          <input type="date" id="examDate" class="w-full border rounded px-2 py-1" />
+        </div>
+      </div>
+    </header>
+
+    <form id="whoqolForm" class="space-y-6">
+      <section>
+        <h2 class="font-semibold text-lg mb-3">Penilaian Kualitas Hidup (Skala 1-5)</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label for="q1" class="block mb-1">1. Bagaimana menurut Anda kualitas hidup Anda?</label>
+            <select id="q1" required class="w-full border rounded px-2 py-1">
+              <option value="">Pilih</option>
+              <option value="1">Sangat Buruk</option>
+              <option value="2">Buruk</option>
+              <option value="3">Biasa-biasa saja</option>
+              <option value="4">Baik</option>
+              <option value="5">Sangat Baik</option>
+            </select>
+          </div>
+          <div>
+            <label for="q2" class="block mb-1">2. Seberapa puas Anda terhadap kesehatan Anda?</label>
+            <select id="q2" required class="w-full border rounded px-2 py-1">
+              <option value="">Pilih</option>
+              <option value="1">Sangat Tidak Memuaskan</option>
+              <option value="2">Tidak Memuaskan</option>
+              <option value="3">Biasa-biasa saja</option>
+              <option value="4">Memuaskan</option>
+              <option value="5">Sangat Memuaskan</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="font-semibold text-lg mb-3">Pengalaman Empat Minggu Terakhir</h2>
+        <p class="mb-2">Masukkan frekuensi pengalaman berikut dalam 4 minggu terakhir:</p>
+        <table class="w-full text-sm border border-gray-300 domain-table table-auto">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="border px-2 py-1">No</th>
+              <th class="border px-2 py-1">Pertanyaan</th>
+              <th class="border px-2 py-1">Tidak Sama Sekali (5)</th>
+              <th class="border px-2 py-1">Sedikit (4)</th>
+              <th class="border px-2 py-1">Sedang (3)</th>
+              <th class="border px-2 py-1">Sering (2)</th>
+              <th class="border px-2 py-1">Selalu (1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border px-2 py-1 text-center">3</td>
+              <td class="border px-2 py-1">Seberapa jauh rasa sakit fisik Anda mencegah Anda dalam beraktivitas sesuai
+                kebutuhan Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q3" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q3" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q3" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q3" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q3" value="1" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">4</td>
+              <td class="border px-2 py-1">Seberapa sering Anda membutuhkan terapi medis untuk dapat berfungsi dalam
+                kehidupan sehari-hari Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q4" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q4" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q4" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q4" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q4" value="1" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">5</td>
+              <td class="border px-2 py-1">Seberapa jauh Anda menikmati hidup Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q5" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q5" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q5" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q5" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q5" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">6</td>
+              <td class="border px-2 py-1">Seberapa jauh Anda merasa hidup Anda berarti?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q6" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q6" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q6" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q6" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q6" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">7</td>
+              <td class="border px-2 py-1">Seberapa jauh Anda mampu berkonsentrasi?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q7" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q7" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q7" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q7" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q7" value="1" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">8</td>
+              <td class="border px-2 py-1">Secara umum, seberapa aman Anda rasakan dalam kehidupan Anda sehari-hari?
+              </td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q8" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q8" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q8" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q8" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q8" value="1" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">9</td>
+              <td class="border px-2 py-1">Seberapa sehat lingkungan di mana Anda tinggal (berkaitan dengan sarana dan
+                prasarana)?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q9" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q9" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q9" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q9" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q9" value="1" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <p class="mt-6 mb-2">Pertanyaan berikut ini adalah tentang seberapa penuh Anda alami hal-hal berikut ini dalam 4
+          minggu terakhir:</p>
+        <table class="w-full text-sm border border-gray-300 domain-table table-auto">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="border px-2 py-1">No</th>
+              <th class="border px-2 py-1">Pertanyaan</th>
+              <th class="border px-2 py-1">Tidak Sama Sekali (1)</th>
+              <th class="border px-2 py-1">Sedikit (2)</th>
+              <th class="border px-2 py-1">Sedang (3)</th>
+              <th class="border px-2 py-1">Sering (4)</th>
+              <th class="border px-2 py-1">Sepenuhnya Dialami (5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border px-2 py-1 text-center">10</td>
+              <td class="border px-2 py-1">Apakah Anda memiliki vitalitas yang cukup untuk beraktivitas sehari-hari?
+              </td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q10" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q10" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q10" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q10" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q10" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">11</td>
+              <td class="border px-2 py-1">Apakah Anda dapat menerima penampilan tubuh Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q11" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q11" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q11" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q11" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q11" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">12</td>
+              <td class="border px-2 py-1">Apakah Anda memiliki cukup uang untuk memenuhi kebutuhan Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q12" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q12" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q12" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q12" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q12" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">13</td>
+              <td class="border px-2 py-1">Seberapa jauh ketersediaan informasi bagi kehidupan Anda dari hari ke hari?
+              </td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q13" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q13" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q13" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q13" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q13" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">14</td>
+              <td class="border px-2 py-1">Seberapa sering Anda memiliki kesempatan untuk bersenang-senang & rekreasi?
+              </td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q14" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q14" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q14" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q14" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q14" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">15</td>
+              <td class="border px-2 py-1">Seberapa baik kemampuan Anda dalam bergaul?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q15" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q15" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q15" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q15" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q15" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">16</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan tidur Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q16" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q16" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q16" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q16" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q16" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">17</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan kemampuan Anda untuk menampilkan aktivitas
+                kehidupan sehari-hari?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q17" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q17" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q17" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q17" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q17" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">18</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan kemampuan Anda untuk bekerja?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q18" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q18" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q18" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q18" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q18" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">19</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda terhadap diri Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q19" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q19" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q19" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q19" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q19" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">20</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan hubungan personal/sosial Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q20" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q20" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q20" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q20" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q20" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">21</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan kehidupan seksual Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q21" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q21" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q21" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q21" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q21" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">22</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan dukungan yang Anda peroleh dari teman Anda?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q22" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q22" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q22" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q22" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q22" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">23</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan kondisi tempat Anda tinggal saat ini?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q23" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q23" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q23" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q23" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q23" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">24</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan akses Anda pada layanan kesehatan?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q24" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q24" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q24" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q24" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q24" value="5" /></td>
+            </tr>
+            <tr>
+              <td class="border px-2 py-1 text-center">25</td>
+              <td class="border px-2 py-1">Seberapa puaskah Anda dengan transportasi yang harus Anda jalani?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q25" value="1" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q25" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q25" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q25" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q25" value="5" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <p class="mt-6 mb-2">Pertanyaan berikut ini merujuk pada seberapa sering Anda merasakan atau mengalami hal-hal
+          berikut dalam empat minggu terakhir:</p>
+        <table class="w-full text-sm border border-gray-300 domain-table table-auto">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="border px-2 py-1">No</th>
+              <th class="border px-2 py-1">Pertanyaan</th>
+              <th class="border px-2 py-1">Tidak Pernah (5)</th>
+              <th class="border px-2 py-1">Jarang (4)</th>
+              <th class="border px-2 py-1">Cukup Sering (3)</th>
+              <th class="border px-2 py-1">Sering (2)</th>
+              <th class="border px-2 py-1">Selalu (1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border px-2 py-1 text-center">26</td>
+              <td class="border px-2 py-1">Seberapa sering Anda memiliki perasaan negatif seperti 'feeling blue'
+                (kesepian), putus asa, cemas dan depresi?</td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q26" value="5" required /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q26" value="4" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q26" value="3" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q26" value="2" /></td>
+              <td class="border px-2 py-1 text-center"><input type="radio" name="q26" value="1" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="mt-6 flex justify-between no-print">
+        <button type="reset" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">Reset</button>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Hitung dan
+          Cetak</button>
+      </div>
+    </form>
+
+    <div id="result" class="mt-6 hidden p-4 border rounded bg-green-50">
+      <h2 class="text-xl font-semibold mb-4">Hasil Penilaian</h2>
+      <div id="patientInfo" class="mb-4 text-sm"></div>
+      <table class="w-full border border-gray-400 text-sm domain-table table-auto mb-4">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="border px-2 py-1">Domain</th>
+            <th class="border px-2 py-1">Skor Mentah (Raw Score)</th>
+            <th class="border px-2 py-1">Skor Transformasi (4-20)</th>
+            <th class="border px-2 py-1">Skor Transformasi (0-100)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border px-2 py-1 font-semibold">Domain 1 (Fisik)</td>
+            <td class="border px-2 py-1" id="domain1Raw">-</td>
+            <td class="border px-2 py-1" id="domain1_4_20">-</td>
+            <td class="border px-2 py-1" id="domain1_0_100">-</td>
+          </tr>
+          <tr>
+            <td class="border px-2 py-1 font-semibold">Domain 2 (Psikologis)</td>
+            <td class="border px-2 py-1" id="domain2Raw">-</td>
+            <td class="border px-2 py-1" id="domain2_4_20">-</td>
+            <td class="border px-2 py-1" id="domain2_0_100">-</td>
+          </tr>
+          <tr>
+            <td class="border px-2 py-1 font-semibold">Domain 3 (Sosial)</td>
+            <td class="border px-2 py-1" id="domain3Raw">-</td>
+            <td class="border px-2 py-1" id="domain3_4_20">-</td>
+            <td class="border px-2 py-1" id="domain3_0_100">-</td>
+          </tr>
+          <tr>
+            <td class="border px-2 py-1 font-semibold">Domain 4 (Lingkungan)</td>
+            <td class="border px-2 py-1" id="domain4Raw">-</td>
+            <td class="border px-2 py-1" id="domain4_4_20">-</td>
+            <td class="border px-2 py-1" id="domain4_0_100">-</td>
+          </tr>
+        </tbody>
+      </table>
+      <button id="printBtn" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition no-print">
+        Cetak Hasil (Ukuran Kertas A4)
+      </button>
+      <button id="downloadPdfBtn"
+        class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition ml-2 no-print">
+        Unduh Hasil (PDF)
+      </button>
+    </div>
+
+
+  </div>
+
+  <script>
+    const form = document.getElementById('whoqolForm');
+    const resultDiv = document.getElementById('result');
+    const printBtn = document.getElementById('printBtn');
+    const patientInfoDiv = document.getElementById('patientInfo');
+
+
+    function transform_raw_to_4_20(rawScore, minRaw, maxRaw) {
+      if (maxRaw === minRaw) return 4; // Avoid division by zero
+      return (rawScore - minRaw) * (16 / (maxRaw - minRaw)) + 4;
+    }
+
+    function transform_raw_to_0_100(rawScore, minRaw, maxRaw) {
+      if (maxRaw === minRaw) return 0;
+      return (rawScore - minRaw) * (100 / (maxRaw - minRaw));
+    }
+
+    // Lookup table untuk skor transformasi 0-100 per domain (WHOQoL-BREF)
+    const domain1Lookup = {
+      7: 0, 8: 6, 9: 6, 10: 13, 11: 13, 12: 19, 13: 19, 14: 25, 15: 31, 16: 31, 17: 38, 18: 38, 19: 44, 20: 44, 21: 50, 22: 56, 23: 56, 24: 63, 25: 63, 26: 69, 27: 69, 28: 75, 29: 81, 30: 81, 31: 88, 32: 88, 33: 94, 34: 94, 35: 100
+    };
+    const domain2Lookup = {
+      6: 0, 7: 6, 8: 6, 9: 13, 10: 19, 11: 19, 12: 25, 13: 31, 14: 31, 15: 38, 16: 44, 17: 44, 18: 50, 19: 56, 20: 56, 21: 63, 22: 69, 23: 69, 24: 75, 25: 81, 26: 81, 27: 88, 28: 94, 29: 94, 30: 100
+    };
+    const domain3Lookup = {
+      3: 0, 4: 6, 5: 19, 6: 25, 7: 31, 8: 44, 9: 50, 10: 56, 11: 69, 12: 75, 13: 81, 14: 94, 15: 100
+    };
+    const domain4Lookup = {
+      8: 0, 9: 6, 10: 6, 11: 13, 12: 13, 13: 19, 14: 19, 15: 25, 16: 25, 17: 31, 18: 31, 19: 38, 20: 38, 21: 44, 22: 44, 23: 50, 24: 50, 25: 56, 26: 56, 27: 63, 28: 63, 29: 69, 30: 69, 31: 75, 32: 75, 33: 81, 34: 81, 35: 88, 36: 88, 37: 94, 38: 94, 39: 100, 40: 100
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+
+      function getRadioValue(name) {
+        const radios = document.getElementsByName(name);
+        for (const radio of radios) {
+          if (radio.checked) return parseInt(radio.value, 10);
+        } z
+        return null;
+      }
+      function getSelectValue(id) {
+        const el = document.getElementById(id);
+        return el && el.value ? parseInt(el.value, 10) : null;
+      }
+
+      // Collect answers
+      const answers = {
+        q1: getSelectValue('q1'), // though not used in domain scores
+        q2: getSelectValue('q2'), // not used in domain scores
+        q3: getRadioValue('q3'),
+        q4: getRadioValue('q4'),
+        q5: getRadioValue('q5'),
+        q6: getRadioValue('q6'),
+        q7: getRadioValue('q7'),
+        q8: getRadioValue('q8'),
+        q9: getRadioValue('q9'),
+        q10: getRadioValue('q10'),
+        q11: getRadioValue('q11'),
+        q12: getRadioValue('q12'),
+        q13: getRadioValue('q13'),
+        q14: getRadioValue('q14'),
+        q15: getRadioValue('q15'),
+        q16: getRadioValue('q16'),
+        q17: getRadioValue('q17'),
+        q18: getRadioValue('q18'),
+        q19: getRadioValue('q19'),
+        q20: getRadioValue('q20'),
+        q21: getRadioValue('q21'),
+        q22: getRadioValue('q22'),
+        q23: getRadioValue('q23'),
+        q24: getRadioValue('q24'),
+        q25: getRadioValue('q25'),
+        q26: getRadioValue('q26')
+      };
+
+
+      function invertScore(q) {
+        return 6 - q;
+      }
+      // Questions to invert (negatively worded): Q3, Q4, Q26
+      const invertQuestions = [3, 4, 26];
+      invertQuestions.forEach(qNum => {
+        const key = 'q' + qNum;
+        answers[key] = invertScore(answers[key]);
+      });
+
+      // Sum raw domain scores (sum of answers per domain)
+      const domain1Raw = answers.q3 + answers.q4 + answers.q10 + answers.q15 + answers.q16 + answers.q17 + answers.q18;
+      const domain2Raw = answers.q5 + answers.q6 + answers.q7 + answers.q11 + answers.q19 + answers.q26;
+      const domain3Raw = answers.q20 + answers.q21 + answers.q22;
+      const domain4Raw = answers.q8 + answers.q9 + answers.q12 + answers.q13 + answers.q14 + answers.q23 + answers.q24 + answers.q25;
+
+      // Minimal and maximum raw scores per domain:
+
+
+      function calcScores(raw, minRaw, maxRaw, lookup) {
+        const scale4_20 = transform_raw_to_4_20(raw, minRaw, maxRaw);
+        const scale0_100 = lookup[raw] !== undefined ? lookup[raw] : 0;
+        return {
+          raw,
+          "4_20": Math.round(scale4_20),
+          "0_100": scale0_100
+        }
+      }
+
+      const domain1 = calcScores(domain1Raw, 7, 35, domain1Lookup);
+      const domain2 = calcScores(domain2Raw, 6, 30, domain2Lookup);
+      const domain3 = calcScores(domain3Raw, 3, 15, domain3Lookup);
+      const domain4 = calcScores(domain4Raw, 8, 40, domain4Lookup);
+
+      // Show results
+      patientInfoDiv.innerHTML = `
+        <strong>Nama Pasien:</strong> ${document.getElementById('patientName').value || '-'}<br />
+        <strong>Assesor:</strong> ${document.getElementById('assessorName').value || '-'}<br />
+        <strong>Tanggal Pemeriksaan:</strong> ${document.getElementById('examDate').value || '-'}<br />
+      `;
+
+      document.getElementById('domain1Raw').textContent = domain1.raw;
+      document.getElementById('domain1_4_20').textContent = domain1["4_20"];
+      document.getElementById('domain1_0_100').textContent = domain1["0_100"];
+
+      document.getElementById('domain2Raw').textContent = domain2.raw;
+      document.getElementById('domain2_4_20').textContent = domain2["4_20"];
+      document.getElementById('domain2_0_100').textContent = domain2["0_100"];
+
+      document.getElementById('domain3Raw').textContent = domain3.raw;
+      document.getElementById('domain3_4_20').textContent = domain3["4_20"];
+      document.getElementById('domain3_0_100').textContent = domain3["0_100"];
+
+      document.getElementById('domain4Raw').textContent = domain4.raw;
+      document.getElementById('domain4_4_20').textContent = domain4["4_20"];
+      document.getElementById('domain4_0_100').textContent = domain4["0_100"];
+
+      resultDiv.classList.remove('hidden');
+
+      // Scroll to result
+      resultDiv.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+    downloadPdfBtn.addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Informasi Pasien
+      const patientName = document.getElementById('patientName').value || '-';
+      const assessorName = document.getElementById('assessorName').value || '-';
+      const examDate = document.getElementById('examDate').value || '-';
+
+      doc.setFontSize(16);
+      doc.text("Hasil Penilaian WHOQoL-BREF", 14, 20);
+
+      doc.setFontSize(12);
+      doc.text(`Nama Pasien: ${patientName}`, 14, 30);
+      doc.text(`Assesor: ${assessorName}`, 14, 37);
+      doc.text(`Tanggal Pemeriksaan: ${examDate}`, 14, 44);
+
+      // Data Hasil
+      const domain1Raw = document.getElementById('domain1Raw').textContent;
+      const domain1_4_20 = document.getElementById('domain1_4_20').textContent;
+      const domain1_0_100 = document.getElementById('domain1_0_100').textContent;
+
+      const domain2Raw = document.getElementById('domain2Raw').textContent;
+      const domain2_4_20 = document.getElementById('domain2_4_20').textContent; // Perbaikan di sini
+      const domain2_0_100 = document.getElementById('domain2_0_100').textContent;
+
+      const domain3Raw = document.getElementById('domain3Raw').textContent;
+      const domain3_4_20 = document.getElementById('domain3_4_20').textContent;
+      const domain3_0_100 = document.getElementById('domain3_0_100').textContent;
+
+      const domain4Raw = document.getElementById('domain4Raw').textContent;
+      const domain4_4_20 = document.getElementById('domain4_4_20').textContent;
+      const domain4_0_100 = document.getElementById('domain4_0_100').textContent;
+
+      // Buat tabel untuk hasil
+      const tableColumn = ["Domain", "Skor Mentah (Raw Score)", "Skor Transformasi (4-20)", "Skor Transformasi (0-100)"];
+      const tableRows = [];
+
+      tableRows.push(["Domain 1 (Fisik)", domain1Raw, domain1_4_20, domain1_0_100]);
+      tableRows.push(["Domain 2 (Psikologis)", domain2Raw, domain2_4_20, domain2_0_100]);
+      tableRows.push(["Domain 3 (Sosial)", domain3Raw, domain3_4_20, domain3_0_100]);
+      tableRows.push(["Domain 4 (Lingkungan)", domain4Raw, domain4_4_20, domain4_0_100]);
+
+      doc.autoTable({
+        head: [tableColumn],
+        body: tableRows,
+        startY: 55,
+        theme: 'grid',
+        styles: { fontSize: 10, cellPadding: 2 },
+        headStyles: { fillColor: [229, 231, 235], textColor: [0, 0, 0] }, // bg-gray-200
+        alternateRowStyles: { fillColor: [255, 255, 255] } // bg-white
+      });
+
+      // Simpan PDF
+      doc.save(`WHOQoL-BREF_Hasil_${patientName.replace(/\s/g, '_')}.pdf`);
+    });
+    // --- AKHIR KODE JAVASCRIPT UNTUK TOMBOL UNDUH PDF ---
+  </script>
+</body>
+
+</html>
